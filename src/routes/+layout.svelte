@@ -9,6 +9,8 @@
 	import TargetCursor from '#lib/components/TargetCursor.svelte';
 	import SfxProvider from '#lib/components/SfxProvider.svelte';
 	import Misc from '#lib/sections/layout/Misc.svelte';
+	import HalftonePalm from '#lib/components/HalftonePalm.svelte';
+	import SunGlitter from '#lib/components/SunGlitter.svelte';
 	// import { attachGlyphnav } from 'glyphnav/sveltekit';
 	import { ModeWatcher } from 'mode-watcher';
 	import { Toaster } from '#lib/components/ui/sonner/index.js';
@@ -34,11 +36,11 @@
 	onMount(() => {
 		document.documentElement.toggleAttribute('hydrated', true);
 
-		// Warm the 2 font families used across routes, so no page paints fallback
-		// text while a face is still resolving.
+		// Warm the Allo family used across every route, so no page paints fallback
+		// text while a face is still resolving. The obliques share the same family.
 		void Promise.all([
-			document.fonts.load('400 1rem "Plus Jakarta Sans Variable"'),
-			document.fonts.load('400 1rem "Newsreader Variable"')
+			document.fonts.load('400 1rem "Allo"'),
+			document.fonts.load('italic 400 1rem "Allo"')
 		]);
 
 
@@ -317,9 +319,24 @@
 <Misc />
 
 <div
-	class="min-h-screen layout-gutter-bg antialiased selection:bg-primary/25 selection:text-primary transition-colors duration-200">
+	class="min-h-screen layout-gutter-bg antialiased selection:bg-primary/25 selection:text-primary transition-colors duration-200 overflow-x-hidden relative">
+	<!-- The page floor is water catching the sun's light, with the palms in front. -->
+	<SunGlitter />
+
+	<!-- Ambient halftone palms in the outer page gutters -->
 	<div
-		class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6 md:py-8 min-h-screen flex flex-col text-foreground relative mb-16 md:mb-0 transition-colors duration-200">
+		class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-70 select-none dark:opacity-55"
+		aria-hidden="true">
+		<div class="absolute -bottom-6 -left-8 w-48 h-48 sm:w-64 sm:h-64">
+			<HalftonePalm seed={0} />
+		</div>
+		<div class="absolute -bottom-10 -right-10 w-56 h-56 sm:w-72 sm:h-72">
+			<HalftonePalm flip seed={2} />
+		</div>
+	</div>
+
+	<div
+		class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6 md:py-8 min-h-screen flex flex-col text-foreground relative z-10 mb-16 md:mb-0 transition-colors duration-200">
 		<NavBar user={data?.user} />
 
 		<main id="main-content" class="grow w-full relative z-10">

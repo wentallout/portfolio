@@ -52,7 +52,7 @@ import { get } from 'svelte/store';
 			navigator.vendor ||
 			(window as unknown as { opera?: string }).opera ||
 			'';
-		const re = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
+		const re = /android|webos|iphone|ipad|ipod|#000berry|iemobile|opera mini/i;
 		return (hasTouch && small) || re.test(ua.toLowerCase());
 	})();
 
@@ -446,13 +446,13 @@ import { get } from 'svelte/store';
 			bind:this={bullet}
 			class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 pointer-events-none"
 			style="will-change:transform, opacity; width: 5px; height: 14px;">
-			<div class="w-full h-2.25 rounded-[1px]" style="background: linear-gradient(90deg, #854d0e, #facc15 50%, #a16207); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);"></div>
+			<div class="w-full h-2.25 rounded-[1px]" style="background: linear-gradient(90deg, color-mix(in oklch, var(--chart-3) 55%, #000), var(--chart-3) 50%, color-mix(in oklch, var(--chart-2) 65%, #000)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);"></div>
 			<div class="w-1.25 h-1.25 mx-auto -mt-0.25" style="background: #e5e7eb; clip-path: polygon(10% 0%, 90% 0%, 50% 100%); box-shadow: 0 1px 2px rgba(0,0,0,0.3);"></div>
 		</div>
 		<div
 			bind:this={casing}
-			class="absolute top-1/2 left-1/2 w-1 h-1.75 rounded-[1px] bg-amber-400 opacity-0 pointer-events-none -translate-x-1/2 -translate-y-1/2 border border-amber-700"
-			style="will-change:transform, opacity;">
+			class="absolute top-1/2 left-1/2 w-1 h-1.75 rounded-[1px] opacity-0 pointer-events-none -translate-x-1/2 -translate-y-1/2 border"
+			style="will-change:transform, opacity; background: var(--chart-3); border-color: color-mix(in oklch, var(--chart-3) 55%, #000);">
 		</div>
 		<div
 			bind:this={dot}

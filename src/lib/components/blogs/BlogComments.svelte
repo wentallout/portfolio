@@ -8,7 +8,7 @@
 	let categoryId = $derived(category === 'Blogs' ? 'DIC_kwDOH5VoSc4CV-u6' : 'DIC_kwDOH5VoSc4CV-xr');
 </script>
 
-<section class="w-full border-grid-b signature-padding bg-background relative">
+<section class="w-full signature-padding bg-background relative">
 	<div class="flex items-center justify-between text-sm mb-6">
 		<span
 			class="uppercase tracking-widest text-sm text-muted-foreground font-medium flex items-center gap-2">

@@ -4,94 +4,94 @@
 
 	const colorsList = [
 		{
-			name: 'Kintsugi Gold (金継ぎ)',
+			name: 'Atlantic Teal (Ocean Drive)',
 			token: 'var(--primary)',
-			desc: 'Primary focal seam. Used for active focus rings, key action buttons, and blueprint intersection ticks.',
-			oklch: 'oklch(0.74 0.16 85)',
-			hex: '#D4AF37'
+			desc: 'Primary action and focus colour. Deep enough for white text, cool enough to carry the whole interface.',
+			oklch: 'oklch(0.46 0.095 212)',
+			hex: '#0F6F7A'
 		},
 		{
-			name: 'Aizome Indigo (藍染)',
+			name: 'Midnight Navy (Structural Ink)',
 			token: 'var(--foreground)',
-			desc: 'Deep indigo text and structural lacquer ink tone.',
-			oklch: 'oklch(0.20 0.03 230)',
-			hex: '#1C2D37'
+			desc: 'Deep navy text and structural ink in Light Mode. Reads architectural rather than black.',
+			oklch: 'oklch(0.19 0.032 250)',
+			hex: '#16222E'
 		},
 		{
-			name: 'Kin Washi (金和紙)',
+			name: 'Limestone (South Beach)',
 			token: 'var(--background)',
-			desc: 'Warm off-white fibrous Japanese paper surface in Light Mode.',
-			oklch: 'oklch(0.985 0.005 85)',
-			hex: '#FAF9F5'
+			desc: 'Warm limestone canvas in Light Mode, borrowed from Miami Art Deco facades.',
+			oklch: 'oklch(0.985 0.009 85)',
+			hex: '#FBF7EE'
 		},
 		{
-			name: 'Urushi Night (漆夜)',
+			name: 'Midnight Water (Night Deco)',
 			token: 'var(--background) [Dark]',
-			desc: 'Deep dark indigo-black Japanese lacquer finish in Dark Mode.',
-			oklch: 'oklch(0.18 0.025 230)',
-			hex: '#161D22'
+			desc: 'Deep navy night surface in Dark Mode, lit by aqua and coral rather than pure black.',
+			oklch: 'oklch(0.16 0.032 250)',
+			hex: '#0E1A24'
 		},
 		{
-			name: 'Seigaiha Mist (青海波)',
+			name: 'Seafoam Surface',
 			token: 'var(--secondary)',
-			desc: 'Subtle wave mist tone for secondary container surfaces and quiet accents.',
-			oklch: 'oklch(0.94 0.015 220)',
-			hex: '#EEF2F4'
+			desc: 'Quiet aqua surface for secondary containers, code rows, and muted accents.',
+			oklch: 'oklch(0.94 0.018 200)',
+			hex: '#E7F2F0'
 		}
 	];
 
 	const typographyList = [
 		{
 			role: 'Display & Editorial Accents',
-			family: 'Newsreader Variable (Editorial Serif, Vietnamese-ready)',
-			sample: 'KINTSUGI & SEIGAIHA — Nghệ thuật kết nối',
+			family: 'Allo Variable (ROND 85, optical size auto)',
+			sample: 'OCEAN DRIVE — Nghệ thuật kết nối',
 			class: 'text-3xl md:text-4xl tracking-tight font-fancy italic'
 		},
 		{
-			role: 'Primary Corporate & Headings',
-			family: 'Plus Jakarta Sans Variable (Clean Corporate Sans, Vietnamese-ready)',
+			role: 'Primary Headings',
+			family: 'Allo Variable (weight 500–700)',
 			sample: 'Thiết kế website may đo với độ chính xác cao',
 			class: 'font-semibold text-xl md:text-2xl text-foreground'
 		},
 		{
 			role: 'Body Text & Prose',
-			family: 'Plus Jakarta Sans Variable (Clean Corporate Sans, Vietnamese-ready)',
-			sample: 'Embracing imperfection, repair, and golden seams across digital user interfaces — Tối ưu hóa trải nghiệm người dùng.',
+			family: 'Allo Variable (weight 400, optical size auto)',
+			sample: 'Clear interfaces, fast websites, and software that does not make people stop and think — Tối ưu hóa trải nghiệm người dùng.',
 			class: 'text-sm md:text-base text-foreground/80 leading-relaxed'
 		}
 	];
 
 	const philosophyItems = [
 		{
-			title: 'Kintsugi (金継ぎ — Golden Joinery)',
-			desc: 'Treating flaws, cracks, and structural boundaries not as defects to hide, but as golden highlights. In our blueprint grid, borders and intersections are demarcated with Kintsugi Gold (+ ticks).'
+			title: 'Art Deco Geometry',
+			desc: 'Stepped towers, fins, and crisp 1px blueprint borders. The grid stays strict; the decoration comes from sun, skyline, and palms.'
 		},
 		{
-			title: 'Seigaiha (青海波 — Ocean Waves of Peace)',
-			desc: 'Traditional wave patterns symbolizing tranquility, resilience, and good fortune. Represented in our background layout gutters and subtle wave veils.'
+			title: 'The Sunset Gradient',
+			desc: 'Indigo → Atlantic teal → burnt coral → amber. Four bands, low saturation in the UI, richer only inside the hero scene.'
 		},
 		{
-			title: 'Wabi-Sabi (侘寂 — Aesthetic of Transience)',
-			desc: 'Minimalist layout balance paired with tactile textures—warm paper tones (Washi) in light mode and deep lacquer depth (Urushi) in dark mode.'
+			title: 'Salt, Chrome & Restraint',
+			desc: 'Limestone and navy carry the page. Coral and amber are accents, never fields. Palms frame the edges; copy keeps the centre.'
 		}
 	];
 </script>
 
 <svelte:head>
-	<title>Design System | Kintsugi & Seigaiha Aesthetic</title>
+	<title>Design System | Ocean Drive / Neon Deco</title>
 	<meta
 		name="description"
-		content="Comprehensive design system documentation for the portfolio, detailing Kintsugi gold, Seigaiha indigo palette, typography, and blueprint spacing rules." />
+		content="Design system documentation for the portfolio: Atlantic teal, limestone, midnight navy, Allo typography, and the blueprint spacing rules." />
 </svelte:head>
 
 <Breadcrumb />
 
 <!-- Header Banner -->
 <header class="space-y-4 border-b border-border signature-padding">
-	<h1 class="font-fancy text-3xl md:text-5xl text-foreground">Kintsugi & Seigaiha Design System</h1>
+	<h1 class="font-fancy text-3xl md:text-5xl text-foreground">Ocean Drive Design System</h1>
 	<p class="text-muted-foreground text-sm md:text-base max-w-3xl leading-relaxed">
-		A Japanese aesthetic design system blending the art of golden joinery (Kintsugi) and ocean wave
-		tranquility (Seigaiha) with modern blueprint precision and OKLCH color spaces.
+		A Miami Art Deco system: limestone and navy surfaces, Atlantic teal for action, coral and amber for
+		sunset heat, and Allo across every size. Strict blueprint grid, warm coast colour.
 	</p>
 </header>
 
@@ -117,9 +117,10 @@
 		{#each colorsList as color (color.name)}
 			<div class="border border-border p-5 bg-card space-y-4">
 				<div
-					style="background-color: {color.token}; color: {color.name.includes('Kin Washi')
-						? '#1C2D37'
-						: '#FAF9F5'};"
+					style="background-color: {color.token}; color: {color.name.includes('Limestone') ||
+					color.name.includes('Seafoam')
+						? '#16222E'
+						: '#F6F1E7'};"
 					class="w-full h-24 border border-border shadow-inner flex items-end justify-end p-2 text-sm font-mono">
 					{color.hex}
 				</div>
@@ -162,7 +163,7 @@
 		</h3>
 		<p class="text-sm text-muted-foreground leading-relaxed">
 			All container components adhere to crisp 1px borders (`border-grid-r`, `border-grid-b`) with
-			gold intersection ticks (`+` / `grid-plus`) positioned at pixel origins to mirror
+			teal intersection ticks (`+` / `grid-plus`) positioned at pixel origins to mirror
 			architectural drafting blueprints.
 		</p>
 		<div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">

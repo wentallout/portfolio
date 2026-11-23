@@ -10,10 +10,10 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="manifest" href="/manifest.webmanifest" />
 
-		<!-- Two self-hosted fonts via @font-face in layout.css (font-display: swap):
-			1. Plus Jakarta Sans Variable (Clean corporate sans)
-			2. Newsreader Variable (Editorial display serif)
-			Both with full Vietnamese subset support. Zero external render-blocking chains. -->
+		<!-- One self-hosted variable font via the `allo-font` package, bundled by
+			Vite and declared in layout.css (font-display: swap). Allo covers
+			Latin + Latin Extended (Vietnamese), with real obliques in every weight.
+			Zero external render-blocking chains. -->
 		%sveltekit.head%
 	</head>
 

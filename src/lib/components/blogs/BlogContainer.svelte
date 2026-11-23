@@ -6,8 +6,7 @@
 	let { children } = $props();
 </script>
 
-<div
-	class="grid grid-cols-1 lg:grid-cols-12 gap-0 border-grid-b relative bg-background items-stretch">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-0 relative bg-background items-stretch">
 	<!-- Main Article Content Column -->
 	<div
 		class="lg:col-span-8 border-grid-b lg:border-grid-b-0 lg:border-grid-r signature-padding relative bg-background min-w-0">
@@ -20,7 +19,7 @@
 	<!-- Desktop Table of Contents Sidebar Column -->
 	<div class="lg:col-span-4 signature-padding relative bg-background hidden lg:block">
 		<div class="sticky top-24 space-y-4">
-			<div class="flex items-center justify-between text-sm pb-3 border-b border-border">
+			<div class="flex items-center justify-between text-sm pb-3">
 				<span
 					class="uppercase tracking-widest text-sm text-muted-foreground font-medium flex items-center gap-2">
 					<ListBullets color="currentColor" />
