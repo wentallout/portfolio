@@ -31,7 +31,7 @@
 <!-- Full-bleed halftone drive. Hold anywhere to boost; links and buttons
      keep their normal click behaviour. -->
 <div
-	class="hero relative w-full overflow-hidden border border-border select-none cursor-grab active:cursor-grabbing"
+	class="hero relative w-full overflow-hidden chamfer-lg bg-background select-none cursor-grab active:cursor-grabbing"
 	aria-label="Animated halftone night drive scene"
 	onpointerdown={startDrive}
 	onpointerleave={endDrive}
@@ -86,7 +86,6 @@
 
 <style>
 	.hero {
-		background-color: var(--background);
 	}
 
 	.hero-veil {

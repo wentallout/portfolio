@@ -4,7 +4,7 @@
 	import SectionTitle from '#lib/sections/layout/SectionTitle.svelte';
 </script>
 
-<section class="w-full relative border border-border bg-background overflow-hidden">
+<section class="w-full relative chamfer-lg bg-background overflow-hidden">
 	<SectionTitle sectionTitle={SECTION_TITLES.services} />
 
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-0 relative items-stretch">

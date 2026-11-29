@@ -52,6 +52,7 @@
 	--font-fancy: 'Allo', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
 	--font-sans: 'Allo', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
 
+	--z-index-base: 0;
 	--z-index-tooltip: 9999;
 }
 
@@ -241,6 +242,83 @@
 	border: 1px solid var(--border);
 }
 
+@utility chamfer-sm {
+	--chamfer-size: 6px;
+	clip-path: polygon(
+		var(--chamfer-size) 0%,
+		calc(100% - var(--chamfer-size)) 0%,
+		100% var(--chamfer-size),
+		100% calc(100% - var(--chamfer-size)),
+		calc(100% - var(--chamfer-size)) 100%,
+		var(--chamfer-size) 100%,
+		0% calc(100% - var(--chamfer-size)),
+		0% var(--chamfer-size)
+	);
+}
+
+@utility chamfer-md {
+	--chamfer-size: 10px;
+	clip-path: polygon(
+		var(--chamfer-size) 0%,
+		calc(100% - var(--chamfer-size)) 0%,
+		100% var(--chamfer-size),
+		100% calc(100% - var(--chamfer-size)),
+		calc(100% - var(--chamfer-size)) 100%,
+		var(--chamfer-size) 100%,
+		0% calc(100% - var(--chamfer-size)),
+		0% var(--chamfer-size)
+	);
+}
+
+@utility chamfer-lg {
+	--chamfer-size: 14px;
+	clip-path: polygon(
+		var(--chamfer-size) 0%,
+		calc(100% - var(--chamfer-size)) 0%,
+		100% var(--chamfer-size),
+		100% calc(100% - var(--chamfer-size)),
+		calc(100% - var(--chamfer-size)) 100%,
+		var(--chamfer-size) 100%,
+		0% calc(100% - var(--chamfer-size)),
+		0% var(--chamfer-size)
+	);
+}
+
+@utility chamfer-border {
+	position: relative;
+	isolation: isolate;
+	border-color: transparent;
+	background-color: transparent;
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		clip-path: polygon(
+			var(--chamfer-size, 8px) 0%,
+			calc(100% - var(--chamfer-size, 8px)) 0%,
+			100% var(--chamfer-size, 8px),
+			100% calc(100% - var(--chamfer-size, 8px)),
+			calc(100% - var(--chamfer-size, 8px)) 100%,
+			var(--chamfer-size, 8px) 100%,
+			0% calc(100% - var(--chamfer-size, 8px)),
+			0% var(--chamfer-size, 8px)
+		);
+	}
+	&::before {
+		inset: 0;
+		z-index: -2;
+		background-color: var(--chamfer-border-color, var(--border));
+		transition: background-color 150ms ease-out;
+	}
+	&::after {
+		inset: 1px;
+		z-index: -1;
+		background-color: var(--chamfer-bg, var(--card));
+		transition: background-color 150ms ease-out;
+	}
+}
+
 /* Marker classes used only as JavaScript hooks (queried/added by component
    scripts). Tailwind requires utilities to declare at least one property, so
    they set an inert custom property: documented here, no visual effect. */
@@ -402,29 +480,40 @@
 	height: 2ch !important;
 }
 
-/* Layout Outer Gutter Background: Clean ambient wash with gentle palm silhouettes on page gutters */
-.layout-gutter-bg {
-	position: relative;
+/* Page floor: one quiet sunset wash, inspired by the Vice City dusk. It is a
+   single static layer, so it costs one paint instead of a full-screen canvas
+   repaint every frame. Stops lean on the theme tokens and stay muted so the
+   content keeps the attention. */
+.page-sunset {
+	position: fixed;
+	inset: 0;
+	z-index: var(--z-index-base);
+	pointer-events: none;
 	background-color: var(--background);
-	background-image: radial-gradient(
-		ellipse 70% 45% at 50% 0%,
-		color-mix(in oklch, var(--chart-3) 7%, transparent),
-		transparent 72%
+	background-image: linear-gradient(
+		180deg,
+		oklch(0.965 0.02 300) 0%,
+		oklch(0.955 0.03 330) 32%,
+		oklch(0.94 0.052 20) 58%,
+		oklch(0.935 0.07 45) 76%,
+		oklch(0.905 0.075 40) 100%
 	);
 }
 
-.layout-gutter-bg::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	background:
-		radial-gradient(
-			circle at 50% 0%,
-			color-mix(in oklch, var(--chart-3) 8%, transparent),
-			transparent 45%
-		);
-	opacity: 0.8;
+.dark .page-sunset {
+	background-image: linear-gradient(
+		180deg,
+		oklch(0.17 0.045 285) 0%,
+		oklch(0.2 0.055 300) 28%,
+		oklch(0.23 0.07 330) 52%,
+		oklch(0.28 0.075 10) 72%,
+		oklch(0.31 0.08 40) 88%,
+		oklch(0.29 0.07 45) 100%
+	);
+}
+
+.layout-gutter-bg {
+	position: relative;
 }
 
 /* Simple elegant fade for client-side navigations (View Transitions API).

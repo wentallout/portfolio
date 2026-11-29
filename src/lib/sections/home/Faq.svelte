@@ -13,7 +13,7 @@
 	{@html schema}
 </svelte:head>
 
-<section class="w-full relative border border-border bg-background overflow-hidden">
+<section class="w-full relative chamfer-lg bg-background overflow-hidden">
 	<SectionTitle sectionTitle={SECTION_TITLES.faq} />
 
 	<div class="w-full relative">

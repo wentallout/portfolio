@@ -48,7 +48,7 @@
 
 <!-- Top bar scrolls away with the page (NOT sticky) — the floating sidebar takes over on scroll -->
 <header
-	class="relative top-auto z-30 w-full overflow-hidden border border-border bg-background/90 backdrop-blur-sm transition-colors duration-200 dark:bg-background/85 mb-8 md:mb-12">
+	class="relative top-auto z-30 w-full overflow-hidden chamfer-md bg-background/90 dark:bg-background/85 backdrop-blur-sm transition-colors duration-200 mb-8 md:mb-12">
 	<!-- subtle dotted veil — very low opacity + soft wash so text stays AAA contrast in both themes -->
 
 	<div

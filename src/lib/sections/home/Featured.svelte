@@ -6,12 +6,12 @@
 </script>
 
 <div class="flex flex-col gap-10 md:gap-16 w-full">
-	<section class="w-full relative border border-border bg-background overflow-hidden">
+	<section class="w-full relative chamfer-lg bg-background overflow-hidden">
 		<SectionTitle sectionTitle={SECTION_TITLES.featured} />
 		<ProjectList />
 	</section>
 
-	<section class="w-full relative border border-border bg-background overflow-hidden">
+	<section class="w-full relative chamfer-lg bg-background overflow-hidden">
 		<SectionTitle sectionTitle={SECTION_TITLES.webDemos} />
 		<VideoDemoList />
 	</section>

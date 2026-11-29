@@ -10,7 +10,6 @@
 	import SfxProvider from '#lib/components/SfxProvider.svelte';
 	import Misc from '#lib/sections/layout/Misc.svelte';
 	import HalftonePalm from '#lib/components/HalftonePalm.svelte';
-	import SunGlitter from '#lib/components/SunGlitter.svelte';
 	// import { attachGlyphnav } from 'glyphnav/sveltekit';
 	import { ModeWatcher } from 'mode-watcher';
 	import { Toaster } from '#lib/components/ui/sonner/index.js';
@@ -320,8 +319,8 @@
 
 <div
 	class="min-h-screen layout-gutter-bg antialiased selection:bg-primary/25 selection:text-primary transition-colors duration-200 overflow-x-hidden relative">
-	<!-- The page floor is water catching the sun's light, with the palms in front. -->
-	<SunGlitter />
+	<!-- The page floor is one static sunset wash, with the palms in front. -->
+	<div class="page-sunset" aria-hidden="true"></div>
 
 	<!-- Ambient halftone palms in the outer page gutters -->
 	<div

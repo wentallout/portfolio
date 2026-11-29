@@ -18,7 +18,7 @@
 	];
 </script>
 
-<section class="w-full relative border border-border bg-background overflow-hidden">
+<section class="w-full relative chamfer-lg bg-background overflow-hidden">
 	<SectionTitle sectionTitle={SECTION_TITLES.techStack} />
 
 	<div class="grid grid-cols-1 md:grid-cols-3 gap-0 relative items-stretch">

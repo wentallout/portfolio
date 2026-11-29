@@ -28,7 +28,7 @@
 	];
 </script>
 
-<footer class="w-full bg-background relative text-sm overflow-hidden border border-border mt-8 md:mt-12">
+<footer class="w-full relative text-sm overflow-hidden chamfer-lg bg-background mt-8 md:mt-12">
 	<!-- animated dotted background -->
 	<div
 		class="absolute inset-0 z-0 opacity-5 dark:opacity-[0.07] pointer-events-none"

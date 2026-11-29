@@ -149,12 +149,12 @@
 </script>
 
 <div class="flex flex-col gap-10 md:gap-16 w-full">
-	<div class="px-6 py-4 border border-border bg-background">
+	<div class="px-6 py-4 chamfer-md bg-background">
 		<Breadcrumb minDepth={1} />
 	</div>
 
 	<section
-		class="w-full relative border border-border bg-background"
+		class="w-full relative chamfer-lg bg-background"
 		onclick={() => (showDropdown = false)}
 		onkeydown={() => (showDropdown = false)}
 		role="presentation">

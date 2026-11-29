@@ -28,7 +28,6 @@
 		probe.width = probe.height = 1;
 		const probeCtx = probe.getContext('2d', { willReadFrequently: true });
 
-		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const TAU = Math.PI * 2;
 		const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(
 			(v) => v / 16 - 0.47
@@ -140,31 +139,8 @@
 			print();
 		}
 
-		let raf = 0;
-		let running = false;
-		let last = 0;
-
-		function tick(now: number) {
-			// A palm only needs mellow motion; 30fps keeps it cheap next to the page.
-			if (now - last >= 32) {
-				last = now;
-				frame(now);
-			}
-			raf = requestAnimationFrame(tick);
-		}
-
-		function start() {
-			if (running || reduced.matches || document.hidden || !image) return;
-			running = true;
-			last = 0;
-			raf = requestAnimationFrame(tick);
-		}
-
-		function stop() {
-			running = false;
-			cancelAnimationFrame(raf);
-		}
-
+		// The dot art is printed once; the breeze is a CSS transform on the canvas,
+		// so it runs on the compositor instead of re-printing hundreds of dots.
 		readInk();
 		resize();
 
@@ -176,34 +152,25 @@
 
 		const themeObserver = new MutationObserver(() => {
 			readInk();
-			if (!running) frame(performance.now());
+			frame(performance.now());
 		});
 		themeObserver.observe(document.documentElement, {
 			attributes: true,
 			attributeFilter: ['class', 'data-mode', 'style']
 		});
 
-		const onVisibility = () => {
-			if (document.hidden) stop();
-			else start();
-		};
-		document.addEventListener('visibilitychange', onVisibility);
-
 		void loadPalm(PALM_ART[(seed + Math.floor(Math.random() * PALM_ART.length)) % PALM_ART.length])
 			.then((img) => {
 				image = img;
 				frame(performance.now());
-				start();
 			})
 			.catch(() => {
 				// Without the art there is nothing to print; the slot stays empty.
 			});
 
 		return () => {
-			stop();
 			resizeObserver.disconnect();
 			themeObserver.disconnect();
-			document.removeEventListener('visibilitychange', onVisibility);
 		};
 	});
 </script>
@@ -213,7 +180,10 @@
 	class="halftone-palm pointer-events-none absolute inset-0"
 	class:is-flipped={flip}
 	aria-hidden="true">
-	<canvas bind:this={canvas} class="palm-canvas block h-full w-full"></canvas>
+	<canvas
+		bind:this={canvas}
+		style:animation-delay={`-${((seed * 1.7 + 0.4) % 7).toFixed(2)}s`}
+		class="palm-canvas block h-full w-full"></canvas>
 </div>
 
 <style>
@@ -229,5 +199,24 @@
 		display: block;
 		width: 100%;
 		height: 100%;
+		transform-origin: 50% 100%;
+		animation: palm-sway 7s ease-in-out infinite alternate;
+		will-change: transform;
+	}
+
+	@keyframes palm-sway {
+		from {
+			transform: rotate(-1.1deg);
+		}
+
+		to {
+			transform: rotate(1.4deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.palm-canvas {
+			animation: none;
+		}
 	}
 </style>
